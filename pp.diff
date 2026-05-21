@@ -1,0 +1,198 @@
+diff --git a/index.html b/index.html
+index 8d12734..87625a8 100644
+--- a/index.html
++++ b/index.html
+@@ -1,90 +1,112 @@
+-<!DOCTYPE html>
+-<html lang="en">
++<!doctype html>
++<html lang="fr">
++  <head>
++    <meta charset="UTF-8" />
++    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++    <meta
++      name="description"
++      content="Kassim's portfolio and a growing collection of simple web tools."
++    />
++    <link rel="icon" href="pub/favicon.ico" sizes="any" />
++    <link rel="stylesheet" href="style.css" />
++    <title>Portfolio | Kassim</title>
++  </head>
+ 
+-<head>
+-  <meta charset="UTF-8">
+-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Coming Soon</title>
+-  <style>
+-    * {
+-      margin: 0;
+-      padding: 0;
+-      box-sizing: border-box;
+-    }
++  <body>
++    <header class="site-header">
++      <div class="container">
++        <a class="logo" href="/">Ksim</a>
++        <nav class="nav" aria-label="Main navigation">
++          <a href="#tools">Tools</a>
++          <a href="#about">About</a>
++          <a href="#contact">Contact</a>
++        </nav>
++      </div>
++    </header>
+ 
+-    body {
+-      font-family: 'Segoe UI', sans-serif;
+-      background: hsl(0 0 5);
+-      color: hsl(0 0 90);
+-      min-height: 100vh;
+-      display: flex;
+-      align-items: center;
+-      justify-content: center;
+-      padding: 2rem;
+-    }
++    <main>
++      <div class="container">
++        <section class="hero" aria-labelledby="hero-title">
++          <p class="eyebrow">Portfolio in progress</p>
++          <h1 id="hero-title">Building useful little tools for the web.</h1>
++          <p class="hero-text">
++            This site is starting simple: a clean home for frontend experiments,
++            utilities, and projects ...
++          </p>
+ 
+-    .container {
+-      max-width: 600px;
+-      text-align: center;
+-    }
++          <div class="hero-actions">
++            <a class="button primary" href="#tools">Explore tools</a>
++            <a
++              class="button secondary"
++              href="https://github.com/sirksim"
++              target="_blank"
++              rel="noreferrer"
++            >
++              View GitHub
++            </a>
++          </div>
++        </section>
+ 
+-    h1 {
+-      font-size: 2.5rem;
+-      font-weight: 600;
+-      margin-bottom: 1rem;
+-    }
++        <section class="section" id="tools" aria-labelledby="tools-title">
++          <div class="section-heading">
++            <p class="eyebrow">Toolbox</p>
++          </div>
+ 
+-    p {
+-      font-size: 1.125rem;
+-      color: hsl(0 0 40);
+-      margin-bottom: 2rem;
+-      line-height: 1.6;
+-    }
++          <div class="tool-grid">
++            <a class="tool-card" href="./tools/password-generator/">
++              <span class="tool-icon" aria-hidden="true">🔐</span>
++              <div>
++                <h3>Password Generator</h3>
++                <p>
++                  Create strong passwords with custom length and character
++                  options.
++                </p>
++              </div>
++              <span class="status">Planned</span>
++            </a>
+ 
+-    .contact {
+-      margin-top: 3rem;
+-      display: flex;
+-      justify-content: center;
+-      gap: 2rem;
+-    }
++            <a class="tool-card" href="./tools/uuid/">
++              <span class="tool-icon" aria-hidden="true">🆔</span>
++              <div>
++                <h3>UUID Generator</h3>
++                <p>
++                  Generate and copy random UUIDs for development and testing.
++                </p>
++              </div>
++              <span class="status">Planned</span>
++            </a>
++          </div>
++        </section>
+ 
+-    .contact a {
+-      color: #0066cc;
+-      text-decoration: none;
+-      margin: 0 1rem;
+-    }
+-
+-    .contact a:hover {
+-      text-decoration: underline;
+-    }
+-
+-    @media (max-width: 768px) {
+-      h1 {
+-        font-size: 2rem;
+-      }
+-
+-      p {
+-        font-size: 1rem;
+-      }
+-
+-      .contact a {
+-        display: block;
+-        margin: 0.5rem 0;
+-      }
+-    }
+-  </style>
+-</head>
+-
+-<body>
+-  <div class="container">
+-    <h1>Coming Soon</h1>
+-    <p>Portfolio is currently under development. Check back soon!</p>
+-
+-    <div class="contact">
+-      <a href="mailto:info@sirksim.xyz">Email</a>
+-      <a href="https://github.com/sirksim" target="_blank">GitHub</a>
+-    </div>
+-  </div>
+-</body>
++        <section class="section split" id="about" aria-labelledby="about-title">
++          <div>
++            <p class="eyebrow">About</p>
++            <h2 id="about-title">
++              A simple portfolio that can grow over time.
++            </h2>
++          </div>
++          <p>
++            For now, this site focuses on clarity and momentum. As each project
++            is built, it can be added to the toolbox with a live demo, source
++            code, and a short explanation of what was learned.
++          </p>
++        </section>
++      </div>
++    </main>
+ 
++    <footer class="footer" id="contact">
++      <div class="container contact-links">
++        <a href="mailto:info@sirksim.xyz">Email</a>
++        <a
++          href="https://linkedin.com/in/sirksim/"
++          target="_blank"
++          rel="noreferrer"
++          >LinkedIn</a
++        >
++        <a href="https://github.com/sirksim" target="_blank" rel="noreferrer"
++          >GitHub</a
++        >
++      </div>
++    </footer>
++  </body>
+ </html>

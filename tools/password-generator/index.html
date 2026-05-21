@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create strong passwords and passphrases with custom options."
+    />
+    <link rel="icon" href="../../pub/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js" type="module" defer></script>
+    <title>Password Generator | Kassim</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href="../../">Ksim</a>
+
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../../#tools">Tools</a>
+          <a href="../../#about">About</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <section
+          class="tool-page password-generator"
+          aria-labelledby="tool-title"
+        >
+          <a class="back-link" href="../../#tools">← Back to tools</a>
+
+          <div class="tool-hero">
+            <div>
+              <p class="eyebrow">Security tool</p>
+              <h1 id="tool-title">Password Generator</h1>
+              <p class="hero-text">
+                Generate passwords or passphrases with practical options for
+                length, character types, and readability.
+              </p>
+            </div>
+            <span class="status">Prototype</span>
+          </div>
+
+          <section
+            class="generator-card"
+            aria-labelledby="generated-password-title"
+          >
+            <div class="generated-output">
+              <label id="generated-password-title" for="generated-password">
+                Generated password
+              </label>
+              <div class="output-row">
+                <input
+                  class="password-output"
+                  id="generated-password"
+                  type="text"
+                  value="correct-horse-battery-staple"
+                  readonly
+                />
+                <button id="copyBtn" class="button primary" type="button">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="mode-tabs" role="tablist" aria-label="Generator mode">
+              <button
+                id="passphraseBtn"
+                class="mode-tab"
+                type="button"
+                data-mode="passphrase"
+                aria-controls="passphrase-options"
+              >
+                Passphrase
+              </button>
+              <button
+                id="passwordBtn"
+                class="mode-tab"
+                type="button"
+                data-mode="password"
+                aria-controls="password-options"
+              >
+                Password
+              </button>
+            </div>
+
+            <div class="generator-layout">
+              <fieldset
+                class="option-panel"
+                id="password-options"
+                role="tabpanel"
+                aria-labelledby="passwordBtn"
+                hidden
+              >
+                <legend>Password options</legend>
+
+                <div class="range-control">
+                  <div class="control-heading">
+                    <label for="password-length">Password length</label>
+                    <output id="password-length-output" for="password-length">
+                      24
+                    </output>
+                  </div>
+                  <input
+                    id="password-length"
+                    name="password-length"
+                    type="range"
+                    min="6"
+                    max="100"
+                    value="24"
+                  />
+                </div>
+
+                <div class="check-grid">
+                  <label class="choice">
+                    <input type="checkbox" id="uppercase" checked />
+                    Uppercase
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" id="lowercase" checked />
+                    Lowercase
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" id="numbers" checked />
+                    Numbers
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" id="symbols" />
+                    Symbols
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset
+                class="option-panel"
+                id="passphrase-options"
+                role="tabpanel"
+                aria-labelledby="passphraseBtn"
+              >
+                <legend>Passphrase options</legend>
+
+                <div class="range-control">
+                  <div class="control-heading">
+                    <label for="word-count">Word count</label>
+                    <output id="word-count-output" for="word-count">4</output>
+                  </div>
+                  <input
+                    id="word-count"
+                    name="word-count"
+                    type="range"
+                    min="3"
+                    max="25"
+                    value="4"
+                  />
+                </div>
+
+                <div class="radio-stack">
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      name="passphrase-type"
+                      value="diceware"
+                      checked
+                    />
+                    Diceware style
+                  </label>
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      name="passphrase-type"
+                      value="readable"
+                    />
+                    Readable phrase
+                  </label>
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      name="passphrase-type"
+                      value="sequencer"
+                    />
+                    Word sequencer
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="generator-actions">
+              <button id="generateBtn" class="button primary" type="button">
+                Generate
+              </button>
+              <button id="resetBtn" class="button secondary" type="button">
+                Reset options
+              </button>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
