@@ -13,6 +13,7 @@ function getElement(id) {
 }
 const generatedPassword = getElement("generated-password");
 const copyBtn = getElement("copyBtn");
+const copyTooltip = getElement("copyTooltip");
 const generateBtn = getElement("generateBtn");
 const resetBtn = getElement("resetBtn");
 const passwordLength = getElement("password-length");
@@ -24,17 +25,19 @@ const passwordOptions = getElement("password-options");
 const passphraseOptions = getElement("passphrase-options");
 const checkboxes = document.querySelectorAll("input[type='checkbox']");
 const passphraseTypes = document.querySelectorAll("input[name='passphrase-type']");
+const ReadablePassphrase = globalThis.ReadablePassphrase;
 const saved = localStorage.getItem("password-generator-mode");
 let activeMode = isGeneratorMode(saved) ? saved : "passphrase";
+configureReadablePassphraseRandomness();
 initialize();
 function initialize() {
     restoreControls();
     updateModeTabs();
     updateRangeOutput(passwordLength, passwordLengthOutput);
     updateRangeOutput(passphraseWordCount, wordCountOutput);
-    generateCurrentValue();
+    generateForActiveMode();
     copyBtn.addEventListener("click", copyGeneratedValue);
-    generateBtn.addEventListener("click", generateCurrentValue);
+    generateBtn.addEventListener("click", generateForActiveMode);
     resetBtn.addEventListener("click", resetOptions);
     modeTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -44,7 +47,7 @@ function initialize() {
             activeMode = mode;
             localStorage.setItem("password-generator-mode", activeMode);
             updateModeTabs();
-            generateCurrentValue();
+            generateForActiveMode();
         });
     });
     passwordLength.addEventListener("input", () => {
@@ -112,9 +115,9 @@ function resetOptions() {
     updateModeTabs();
     updateRangeOutput(passwordLength, passwordLengthOutput);
     updateRangeOutput(passphraseWordCount, wordCountOutput);
-    generateCurrentValue();
+    generateForActiveMode();
 }
-function generateCurrentValue() {
+function generateForActiveMode() {
     if (activeMode === "password") {
         generatePassword();
         return;
@@ -140,15 +143,15 @@ function generatePassword() {
     }).join("");
 }
 function generatePassphrase() {
-    const count = Number(passphraseWordCount.value);
     const type = getPassphraseType();
-    const selectedWords = getRandomWords(count);
     if (type === "readable") {
-        generatedPassword.value = selectedWords
-            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(" ");
+        generatedPassword.value = new ReadablePassphrase("randomLong").toString();
         return;
     }
+    const count = Number(passphraseWordCount.value);
+    const randomValues = new Uint32Array(count);
+    crypto.getRandomValues(randomValues);
+    const selectedWords = Array.from(randomValues, (value) => words[value % words.length] ?? "word");
     if (type === "sequencer") {
         generatedPassword.value = selectedWords
             .map((word, index) => `${index + 1}-${word}`)
@@ -157,20 +160,14 @@ function generatePassphrase() {
     }
     generatedPassword.value = selectedWords.join("-");
 }
-function getRandomWords(count) {
-    const randomValues = new Uint32Array(count);
-    crypto.getRandomValues(randomValues);
-    return Array.from(randomValues, (value) => words[value % words.length] ?? "word");
-}
 async function copyGeneratedValue() {
     const value = generatedPassword.value.trim();
     if (value.length === 0)
         return;
     await navigator.clipboard.writeText(value);
-    const originalText = copyBtn.textContent ?? "Copy";
-    copyBtn.textContent = "Copied";
+    copyTooltip.classList.add("show");
     window.setTimeout(() => {
-        copyBtn.textContent = originalText;
+        copyTooltip.classList.remove("show");
     }, 1200);
 }
 function updateModeTabs() {
@@ -188,13 +185,21 @@ function updateRangeOutput(input, output) {
 }
 function getPassphraseType() {
     const checked = document.querySelector("input[name='passphrase-type']:checked");
-    if (checked?.value === "readable" || checked?.value === "sequencer") {
-        return checked.value;
+    const value = checked.value;
+    if (value === "diceware" || value === "readable" || value === "sequencer") {
+        return value;
     }
     return "diceware";
 }
 function isGeneratorMode(value) {
     return value === "password" || value === "passphrase";
+}
+function configureReadablePassphraseRandomness() {
+    ReadablePassphrase.randomness = (multiplier = 1) => {
+        const randomValue = new Uint32Array(1);
+        crypto.getRandomValues(randomValue);
+        return (randomValue[0] / 2 ** 32) * multiplier;
+    };
 }
 function wrap(value, min, max) {
     const range = max - min + 1;

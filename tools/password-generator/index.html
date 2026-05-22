@@ -10,6 +10,7 @@
     <link rel="icon" href="../../pub/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="style.css" />
+    <script src="readable.js" defer></script>
     <script src="index.js" type="module" defer></script>
     <title>Password Generator | Kassim</title>
   </head>
@@ -56,16 +57,29 @@
                 Generated password
               </label>
               <div class="output-row">
-                <input
-                  class="password-output"
-                  id="generated-password"
-                  type="text"
-                  value="correct-horse-battery-staple"
-                  readonly
-                />
-                <button id="copyBtn" class="button primary" type="button">
-                  Copy
-                </button>
+                <div class="password-field">
+                  <input
+                    class="password-output"
+                    id="generated-password"
+                    type="text"
+                    value="correct-horse-battery-staple"
+                    readonly
+                  />
+                  <div class="copy-control">
+                    <button
+                      id="copyBtn"
+                      class="copy-button"
+                      type="button"
+                      aria-label="Copy generated password"
+                      aria-describedby="copyTooltip"
+                    >
+                      <span aria-hidden="true">⧉</span>
+                    </button>
+                    <span id="copyTooltip" class="copy-tooltip" role="status">
+                      Copied
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
